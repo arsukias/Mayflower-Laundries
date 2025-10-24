@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mayflower Laundry & Linen Supplies</title>
+  <meta name="description" content="Commercial laundry and linen services for hospitality and healthcare across DE & MD." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #0f172a;
+      --muted: #94a3b8;
+      --text: #e2e8f0;
+      --brand: #38bdf8; /* sky-400 */
+      --accent: #22d3ee; /* cyan-400 */
+      --success: #34d399; /* emerald-400 */
+      --warn: #f59e0b;   /* amber-500 */
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(2,8,23,0.45);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(56,189,248,.12), transparent 60%),
+                  radial-gradient(900px 600px at 110% 10%, rgba(34,211,238,.10), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Layout */
+    .container { width: min(1100px, 92vw); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(10px);
+      background: rgba(11,18,32,0.7);
+      border-bottom: 1px solid rgba(148,163,184,0.15);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; gap: 12px; align-items: center; font-weight: 800; letter-spacing: .3px; }
+    .logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--accent)); display: grid; place-items: center; box-shadow: var(--shadow); }
+    .logo span { font-weight: 900; color: #0b1220; }
+    nav ul { display: flex; list-style: none; gap: 22px; margin: 0; padding: 0; }
+    nav a { color: var(--text); opacity: .9; font-weight: 600; }
+    .cta-btn { padding: 10px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--brand), var(--accent)); color: #0b1220; font-weight: 800; box-shadow: var(--shadow); border: none; cursor: pointer; }
+    .cta-btn:hover { transform: translateY(-1px); }
+
+    /* Hero */
+    .hero { padding: 80px 0 40px; position: relative; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+    .hero h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .hero p { font-size: clamp(16px, 1.6vw, 20px); color: var(--muted); margin: 0 0 22px; }
+    .hero .badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .badge { font-size: 12px; padding: 6px 10px; border: 1px solid rgba(148,163,184,.25); border-radius: 999px; color: #cbd5e1; }
+    .card { background: linear-gradient(180deg, rgba(15,23,42,0.85), rgba(15,23,42,0.7)); border: 1px solid rgba(148,163,184,0.15); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .kpi .item { padding: 14px; border-radius: 12px; background: rgba(148,163,184,0.06); border: 1px solid rgba(148,163,184,0.12); }
+    .kpi .label { font-size: 12px; color: var(--muted); }
+    .kpi .value { font-size: 22px; font-weight: 800; }
+
+    .mock { padding: 18px; }
+    .mock-inner { height: 340px; border-radius: 12px; background: linear-gradient(135deg, rgba(56,189,248,.18), rgba(34,211,238,.18)); border: 1px dashed rgba(148,163,184,.3); display: grid; place-items: center; color: #0b1220; font-weight: 800; letter-spacing: .06em; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-title { font-size: 28px; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); margin-top: 0; margin-bottom: 28px; }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature { padding: 18px; }
+    .feature h3 { margin: 8px 0 6px; }
+    .feature p { margin: 0; color: var(--muted); }
+
+    .logos { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; opacity: .9; }
+    .logos .logo-tile { background: rgba(148,163,184,.06); border: 1px solid rgba(148,163,184,.12); border-radius: 12px; padding: 18px; text-align: center; font-weight: 700; color: #cbd5e1; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+    /* Contact */
+    .form { display: grid; gap: 12px; }
+    .input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(148,163,184,.2); background: rgba(15,23,42,.6); color: var(--text); }
+    .input::placeholder { color: #93a3b8; }
+    .submit { padding: 12px 14px; border-radius: 12px; border: 0; background: linear-gradient(135deg, var(--brand), var(--accent)); color: #0b1220; font-weight: 800; cursor: pointer; }
+
+    /* Footer */
+    footer { padding: 32px 0; border-top: 1px solid rgba(148,163,184,0.15); color: #94a3b8; font-size: 14px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .logos { grid-template-columns: repeat(2,1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+    .mobile-menu-btn { display: none; gap: 8px; align-items: center; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(148,163,184,.25); background: rgba(15,23,42,.6); color: var(--text); }
+    .mobile-drawer { display: none; padding: 10px 0 16px; }
+    .mobile-drawer a { display: block; padding: 10px 0; border-bottom: 1px dashed rgba(148,163,184,.2); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"><span>M</span></div>
+        <div>Mayflower Laundry</div>
+      </div>
+      <nav aria-label="primary">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#clients">Clients</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="mobile-menu-btn" aria-expanded="false" aria-controls="menu" id="menuBtn">Menu ▾</button>
+      <a href="#contact" class="cta-btn" style="margin-left: 12px;">Get a Quote</a>
+    </div>
+    <div class="container mobile-drawer" id="menu" role="dialog" aria-modal="false" aria-label="Mobile Menu">
+      <a href="#services">Services</a>
+      <a href="#clients">Clients</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Reliable Commercial Laundry for Hospitality & Healthcare</h1>
+          <p>High‑volume linen processing with rigorous quality controls, rapid turnaround, and on‑time logistics from our New Castle, DE and Belcamp, MD plants.</p>
+          <div class="badges">
+            <span class="badge">CBW Systems</span>
+            <span class="badge">Ecolab Chemistry</span>
+            <span class="badge">Route Optimization</span>
+            <span class="badge">24/7 Support</span>
+          </div>
+          <div class="kpi">
+            <div class="item"><div class="label">Daily Capacity</div><div class="value">50,000+ lbs</div></div>
+            <div class="item"><div class="label">On‑time Deliveries</div><div class="value">98.7%</div></div>
+            <div class="item"><div class="label">Client Satisfaction</div><div class="value">4.9/5</div></div>
+          </div>
+        </div>
+        <div class="card mock" aria-hidden="true">
+          <div class="mock-inner">Plant & Fleet Photo Here</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <h2 class="section-title">Services</h2>
+        <p class="section-sub">Turnkey linen programs tailored to hotels, resorts, casinos, and healthcare systems.</p>
+        <div class="features">
+          <div class="card feature">
+            <h3>Hospitality Linen</h3>
+            <p>Sheets, pillowcases, terry, napkins, and F&B linen processed to brand specs, with inventory cycling to reduce stains and losses.</p>
+          </div>
+          <div class="card feature">
+            <h3>Healthcare Linen</h3>
+            <p>HLAC‑informed handling for scrubs, gowns, and patient linen, with chain‑of‑custody and contamination controls.</p>
+          </div>
+          <div class="card feature">
+            <h3>Logistics & Routing</h3>
+            <p>Box trucks and tractor‑trailers managed with optimized routes, GPS tracking, and staged deliveries to minimize disruptions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients -->
+    <section id="clients">
+      <div class="container">
+        <h2 class="section-title">Trusted by Leading Brands</h2>
+        <p class="section-sub">A sample of partners we service across the Mid‑Atlantic.</p>
+        <div class="logos">
+          <div class="logo-tile">Marriott</div>
+          <div class="logo-tile">Bally's</div>
+          <div class="logo-tile">Jefferson</div>
+          <div class="logo-tile">Bayhealth</div>
+          <div class="logo-tile">Sonder</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="container grid-2">
+        <div>
+          <h2 class="section-title">About Us</h2>
+          <p class="section-sub">Family‑operated, quality‑obsessed, and relentlessly reliable.</p>
+          <p>With modern CBW lines, Chicago ironers, and proactive maintenance programs, we deliver consistent quality at scale. Our team coordinates engineering, chemical, and operations partners to keep pounds per operator‑hour (PPOH) high and rewash low.</p>
+          <ul>
+            <li>Plants: 10 Dock View Dr, New Castle, DE • 1350 Brass Mill Rd, Belcamp, MD</li>
+            <li>Service Area: DE, MD, PA, NJ</li>
+            <li>Contact: <a href="mailto:info@mayflowerlaundries.com">info@mayflowerlaundries.com</a> • (443) 983‑0626</li>
+          </ul>
+        </div>
+        <div class="card" style="padding:18px;">
+          <h3 style="margin:0 0 8px;">Quality Program</h3>
+          <ol style="margin:0; padding-left: 18px;">
+            <li>Incoming sort & stain classification</li>
+            <li>Recipe controls and titration logs</li>
+            <li>Ironer chest and tape inspections</li>
+            <li>Randomized piece audits & swatch testing</li>
+            <li>Credits & root‑cause analysis for defects</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container grid-2">
+        <div>
+          <h2 class="section-title">Request a Quote</h2>
+          <p class="section-sub">Tell us about your linen mix and volumes. We’ll respond within one business day.</p>
+          <form class="form" id="quoteForm" novalidate>
+            <div class="grid-2" style="gap:12px;">
+              <input class="input" name="name" placeholder="Your name" required />
+              <input class="input" name="company" placeholder="Company" />
+            </div>
+            <input class="input" name="email" type="email" placeholder="Email" required />
+            <input class="input" name="phone" type="tel" placeholder="Phone" />
+            <textarea class="input" name="details" rows="5" placeholder="Describe your needs (property type, weekly pounds, special items)…" required></textarea>
+            <button class="submit" type="submit">Send Request</button>
+            <p id="formMsg" style="margin:8px 0 0; font-size:14px; color: var(--muted);"></p>
+          </form>
+        </div>
+        <div class="card" style="padding:18px;">
+          <h3 style="margin:0 0 8px;">Locations</h3>
+          <p style="margin:0 0 8px;">New Castle, DE • Belcamp, MD</p>
+          <div style="height:260px; border-radius:12px; background: rgba(148,163,184,.06); border: 1px solid rgba(148,163,184,.12); display:grid; place-items:center;">
+            <span style="color:#cbd5e1;">Embed Map or Photo</span>
+          </div>
+          <p style="margin:10px 0 0; font-size:14px; color: var(--muted);">Replace with a Google Maps embed or plant photo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap: 12px; flex-wrap: wrap;">
+      <div>© <span id="y"></span> Mayflower Laundry & Linen Supplies</div>
+      <div><a href="#">Privacy</a> • <a href="#">Terms</a></div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const btn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('menu');
+    btn?.addEventListener('click', () => {
+      const open = drawer.style.display === 'block';
+      drawer.style.display = open ? 'none' : 'block';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Simple form handling (demo only)
+    const form = document.getElementById('quoteForm');
+    const msg = document.getElementById('formMsg');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (!data.name || !data.email || !data.details) {
+        msg.textContent = 'Please complete the required fields.';
+        msg.style.color = '#fca5a5';
+        return;
+      }
+      msg.textContent = 'Thanks! We\'ll reach out shortly.';
+      msg.style.color = 'var(--success)';
+      form.reset();
+    });
+
+    // Year in footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
